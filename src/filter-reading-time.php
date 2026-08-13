@@ -3,16 +3,13 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use Respect\Validation\Validator as v;
-use tflori\Getopt;
 
 define('WORDS_PER_MINUTE', 270);
-$cli = new Getopt\Getopt([
-    (new Getopt\Option('l', 'less-than-minutes', Getopt\Getopt::REQUIRED_ARGUMENT))->setDefaultValue(5),
-]);
-$cli->parse($argv);
+$opts = getopt('l:', ['less-than-minutes:']);
+$lessThanMinutes = isset($opts['less-than-minutes']) ? $opts['less-than-minutes'] : (isset($opts['l']) ? $opts['l'] : 5);
 
 try {
-    v::intVal()->min(1)->max(60)->setName('less-than-minutes')->assert($cli->getOption('less-than-minutes'));
+    v::intVal()->min(1)->max(60)->setName('less-than-minutes')->assert($lessThanMinutes);
 } catch (Exception $e) {
     echo $e->getFullMessage() . PHP_EOL;
     exit(2);

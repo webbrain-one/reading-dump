@@ -3,16 +3,12 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use Respect\Validation\Validator as v;
-use tflori\Getopt;
 
-$cli = new Getopt\Getopt([
-    (new Getopt\Option('t', 'tag', Getopt\Getopt::REQUIRED_ARGUMENT))->setDefaultValue('reading-dump'),
-]);
-$cli->parse($argv);
+$opts = getopt('t:', ['tag:']);
+$tag = isset($opts['tag']) ? $opts['tag'] : (isset($opts['t']) ? $opts['t'] : 'reading-dump');
 
 try {
-    $tagName = $cli->getOption('tag');
-    v::alnum('-')->length(3, 50)->setName('tag')->assert($tagName);
+    v::alnum('-')->length(3, 50)->setName('tag')->assert($tag);
 } catch (Exception $e) {
     echo $e->getFullMessage() . PHP_EOL;
     exit(2);
